@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="api-base" content="https://yasmidehb-api.dorkodu.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://yasmidehb-api.dorkodu.com; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yaş mı, DEHB mi? · Rehber</title>
+<meta name="description" content="Okul öncesi öğretmenleri, rehber öğretmenler ve aileler için sınıf içi yaş farkı, dikkat ve DEHB üzerine ücretsiz, veriye dayalı rehber.">
+<meta property="og:title" content="Yaş mı, DEHB mi?">
+<meta property="og:description" content="Sınıfın en küçüğü mü, dikkat güçlüğü mü? Öğretmenler ve aileler için ücretsiz rehber.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2312574a'/%3E%3Crect x='7' y='14' width='4' height='12' rx='2' fill='%23f2b33d'/%3E%3Crect x='14' y='10' width='4' height='16' rx='2' fill='%23fff'/%3E%3Crect x='21' y='6' width='4' height='20' rx='2' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#lens"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--green)"/><rect x="7" y="14" width="4" height="12" rx="2" fill="var(--sun)"/><rect x="14" y="10" width="4" height="16" rx="2" fill="#fff"/><rect x="21" y="6" width="4" height="20" rx="2" fill="#fff"/></svg><span data-t="title"></span></a>
+</header>
+<nav class="nav scroll" id="nav" aria-label="Bölümler"></nav>
+
+<main>
+  <section class="hero band" id="lens" data-module="lens">
+    <div class="wrap hero-grid">
+      <div class="hero-head">
+        <h1 data-t="title"></h1>
+        <p class="tag" data-t="tagline"></p>
+        <p class="lead" data-t="lens.lead"></p>
+      </div>
+        <form id="lensForm" class="lens-form" autocomplete="off">
+          <div class="row2">
+            <label><span data-t="lens.month"></span><select id="bMonth"></select></label>
+            <label><span data-t="lens.year"></span><select id="bYear"></select></label>
+          </div>
+          <fieldset>
+            <legend data-t="lens.grouping"></legend>
+            <label class="radio"><input type="radio" name="grp" value="year" checked><span data-t="lens.byYear"></span></label>
+            <label class="radio"><input type="radio" name="grp" value="cut"><span data-t="lens.byCutoff"></span></label>
+            <label id="cutWrap" class="cut" hidden><span data-t="lens.cutoff"></span><select id="cutMonth"></select></label>
+          </fieldset>
+          <p class="fine" data-t="lens.privacy"></p>
+        </form>
+      <figure class="lens-fig">
+        <div class="ruler" id="ruler" role="img"></div>
+        <figcaption data-t="lens.chartCap"></figcaption>
+        <div class="lens-out" id="lensOut" aria-live="polite"></div>
+      </figure>
+    </div>
+  </section>
+
+  <div class="precta band" id="precta" hidden>
+    <div class="wrap precta-in">
+      <p data-t="precta.text"></p>
+      <div class="btns"><a class="btn sun" href="#check" id="preGo" data-t="precta.go"></a><button class="btn ghost" type="button" id="preLater" data-t="precta.later"></button></div>
+    </div>
+  </div>
+
+  <section class="band alt" id="research" data-module="research">
+    <div class="wrap">
+      <h2 data-t="facts.h"></h2>
+      <div class="facts" id="facts"></div>
+      <h2 data-t="research.h"></h2>
+      <p class="lead narrow" data-t="research.lead"></p>
+      <div class="rcards" id="rcards"></div>
+      <div class="note scenario"><h3 data-t="research.scenarioH"></h3><p data-t="research.scenario"></p></div>
+      <div class="note"><h3 data-t="research.limitsH"></h3><ul id="limits"></ul></div>
+    </div>
+  </section>
+
+  <section class="band" id="typical" data-module="typical">
+    <div class="wrap">
+      <h2 data-t="typical.h"></h2>
+      <p class="lead narrow" data-t="typical.lead"></p>
+      <div class="bands" id="bands"></div>
+      <div class="note"><h3 data-t="typical.takeH"></h3><ul id="take"></ul></div>
+    </div>
+  </section>
+
+  <section class="band alt" id="myths" data-module="myths">
+    <div class="wrap">
+      <h2 data-t="myths.h"></h2>
+      <p class="lead" data-t="myths.lead"></p>
+      <div class="myths" id="mythList"></div>
+    </div>
+  </section>
+
+  <section class="band" id="help" data-module="help">
+    <div class="wrap">
+      <h2 data-t="help.h"></h2>
+      <p class="fine" data-t="help.lead"></p>
+      <div class="cols2">
+        <div><h3 data-t="help.classH"></h3><ul class="helps" id="classList"></ul></div>
+        <div><h3 data-t="help.homeH"></h3><ul class="helps" id="homeList"></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band green" id="pathway" data-module="pathway">
+    <div class="wrap">
+      <h2 data-t="pathway.h"></h2>
+      <p class="lead narrow" data-t="pathway.lead"></p>
+      <ol class="path" id="path"></ol>
+      <div class="urgent"><h3 data-t="pathway.urgentH"></h3><p data-t="pathway.urgent"></p></div>
+      <div class="urgent entry"><h3 data-t="pathway.entryH"></h3><p data-t="pathway.entry"></p></div>
+    </div>
+  </section>
+
+  <section class="band" id="check" data-module="check">
+    <div class="wrap narrow">
+      <h2 data-t="check.h"></h2>
+      <p class="lead" data-t="check.lead"></p>
+      <div class="phase" id="phaseTabs" role="tablist"></div>
+      <form id="checkForm" novalidate>
+        <label class="role"><span data-t="check.role"></span><select id="role" required></select></label>
+        <ol class="items" id="items"></ol>
+        <p class="err" id="checkErr" hidden></p>
+        <button class="btn" type="submit" data-t="check.submit"></button>
+      </form>
+      <div class="result" id="result" aria-live="polite" hidden></div>
+      <form id="fbForm" class="fb" novalidate hidden>
+        <h3 data-t="check.fbH"></h3>
+        <div class="lik" data-name="useful"><p data-t="check.useful"></p></div>
+        <div class="lik" data-name="clear"><p data-t="check.clear"></p></div>
+        <div class="yn"><p data-t="check.recommend"></p>
+          <label class="radio"><input type="radio" name="recommend" value="1"><span data-t="check.yes"></span></label>
+          <label class="radio"><input type="radio" name="recommend" value="0"><span data-t="check.no"></span></label>
+        </div>
+        <label><span data-t="check.change"></span><textarea id="fbChange" maxlength="1000" rows="3"></textarea></label>
+        <label><span data-t="check.comment"></span><textarea id="fbComment" maxlength="1000" rows="3"></textarea></label>
+        <p class="err" id="fbErr" hidden></p>
+        <button class="btn" type="submit" data-t="check.fbSend"></button>
+      </form>
+      <p class="ok" id="fbOk" hidden data-t="check.fbThanks"></p>
+    </div>
+  </section>
+
+  <section class="band alt" id="handouts" data-module="handouts">
+    <div class="wrap">
+      <h2 data-t="handouts.h"></h2>
+      <p class="fine" data-t="handouts.lead"></p>
+      <div class="cols2" id="sheets"></div>
+    </div>
+  </section>
+
+  <section class="band" id="sources" data-module="sources">
+    <div class="wrap narrow">
+      <h2 data-t="sources.h"></h2>
+      <p class="fine" data-t="sources.lead"></p>
+      <ol class="refs" id="refs"></ol>
+    </div>
+  </section>
+
+  <section class="band alt" id="about" data-module="about">
+    <div class="wrap narrow" id="aboutBody"><h2 data-t="about.h"></h2></div>
+  </section>
+</main>
+
+<footer class="foot band"><div class="wrap"><p data-t="disclaimer"></p><p class="fine" data-t="footer"></p></div></footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
