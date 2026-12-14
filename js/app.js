@@ -57,7 +57,7 @@ function renderText() {
 
   $("#path").innerHTML = t.pathway.steps.map((s) => `<li><b>${s.who}</b><p>${cite(s.what)}</p></li>`).join("");
 
-  const sheet = (k) => `<article class="sheet" id="sheet-${k}"><h3>${t.handouts[k].h}</h3><ul>${t.handouts[k].items.map((i) => `<li>${i}</li>`).join("")}</ul><p class="fine">${t.handouts.foot} · ${location.host || ""}</p><button class="btn" type="button" data-print="${k}">${t.handouts.print}</button></article>`;
+  const sheet = (k) => `<article class="sheet" id="sheet-${k}"><h3>${t.handouts[k].h}</h3><ul>${t.handouts[k].items.map((i) => `<li>${i}</li>`).join("")}</ul><p class="fine">${t.handouts.foot} · ${(location.host + location.pathname).replace(/index\.html$/, "").replace(/\/$/, "")}</p><button class="btn" type="button" data-print="${k}">${t.handouts.print}</button></article>`;
   $("#sheets").innerHTML = sheet("teacher") + sheet("parent");
 
   $("#refs").innerHTML = Object.entries(REFS)
